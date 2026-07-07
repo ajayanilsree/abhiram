@@ -1,0 +1,663 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#F6FAFF" />
+  <meta name="description" content="Abhiram Suseel — Life, Health and General Insurance Advisor in Trivandrum, Kerala." />
+  <title>Abhiram Suseel | Protection, clearly handled.</title>
+
+  <!-- Single-file website. No build step. Works locally. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Playfair+Display:opsz,wght@5..120,600;5..120,700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root{
+      --ink:#112B4C;
+      --ink-deep:#0A1D35;
+      --ink-soft:#29496F;
+      --blue:#2563EB;
+      --blue-2:#4D91FF;
+      --blue-3:#BCD9FF;
+      --sky:#EAF4FF;
+      --sky-2:#F6FAFF;
+      --aqua:#DDF7F1;
+      --aqua-strong:#1E9E89;
+      --lilac:#EFEAFF;
+      --peach:#FFF0DB;
+      --gold:#DEAC4D;
+      --paper:#FFFFFF;
+      --mist:#F5F9FE;
+      --line:#D7E6F6;
+      --text:#1E3757;
+      --muted:#6E839B;
+      --wa:#25D366;
+      --shadow:0 22px 58px rgba(31,78,134,.13);
+      --shadow-soft:0 12px 32px rgba(31,78,134,.09);
+      --max:1240px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;background:var(--sky-2)}
+    body{margin:0;background:var(--sky-2);color:var(--text);font-family:"DM Sans",system-ui,sans-serif;line-height:1.5;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+    body.menu-open,body.modal-open{overflow:hidden}
+    a{color:inherit;text-decoration:none}
+    button{font:inherit}
+    img{max-width:100%;display:block}
+    section{scroll-margin-top:16px}
+    ::selection{background:#B9D6FF;color:var(--ink-deep)}
+    :focus-visible{outline:3px solid #5C98FF;outline-offset:4px}
+    .skip-link{position:fixed;top:12px;left:12px;z-index:200;transform:translateY(-160%);background:var(--blue);color:#fff;padding:10px 14px;border-radius:10px;font-weight:700}
+    .skip-link:focus{transform:translateY(0);outline:none}
+
+    .container{width:min(var(--max),calc(100% - 40px));margin-inline:auto;position:relative;z-index:2}
+    .display{font-family:"Playfair Display",Georgia,serif;letter-spacing:-.052em;line-height:.96}
+    .eyebrow{display:flex;align-items:center;gap:10px;font:600 .67rem/1 "DM Mono",monospace;letter-spacing:.13em;text-transform:uppercase;color:var(--blue)}
+    .eyebrow:before{content:"";display:inline-block;width:25px;height:1px;background:currentColor;opacity:.75}
+    .section{padding:clamp(76px,9vw,130px) 0;position:relative}
+    .section-title{font-size:clamp(2.55rem,5.65vw,5.5rem);max-width:850px;margin:17px 0 0;color:var(--ink)}
+    .section-copy{color:var(--muted);font-size:clamp(.97rem,1.45vw,1.08rem);line-height:1.77;max-width:650px;margin:20px 0 0}
+    .soft-grid{background-image:linear-gradient(rgba(56,115,207,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(56,115,207,.05) 1px,transparent 1px);background-size:42px 42px}
+    .noise{position:relative;isolation:isolate}
+    .noise:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;opacity:.024;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+    .progress{position:fixed;top:0;left:0;z-index:150;width:0;height:3px;background:linear-gradient(90deg,var(--blue),var(--aqua-strong),var(--gold));box-shadow:0 0 16px rgba(37,99,235,.42)}
+    .cta-primary{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:var(--blue);color:#fff;border:1px solid var(--blue);border-radius:999px;font-weight:700;box-shadow:0 10px 23px rgba(37,99,235,.2);transition:transform .2s,background .2s,box-shadow .2s}
+    .cta-primary:hover{background:#1C57CD;transform:translateY(-2px);box-shadow:0 15px 31px rgba(37,99,235,.28)}
+
+    /* Buttons */
+    .cta-primary{min-height:52px;padding:0 19px;font-size:.88rem}
+    .cta-ghost{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:52px;padding:0 19px;border:1px solid #C8DDF1;border-radius:999px;color:#386084;font-size:.88rem;font-weight:700;background:rgba(255,255,255,.78);box-shadow:0 8px 19px rgba(37,78,131,.06);transition:border .2s,background .2s,color .2s,transform .2s}
+    .cta-ghost:hover{border-color:#92BDF5;background:#F8FBFF;color:var(--blue);transform:translateY(-2px)}
+    .cta-soft{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 15px;border:1px solid #CFE2F8;border-radius:12px;color:var(--blue);font:700 .69rem/1 "DM Mono",monospace;letter-spacing:.05em;background:#fff;cursor:pointer;transition:transform .2s,box-shadow .2s,border .2s}
+    .cta-soft:hover{transform:translateY(-2px);box-shadow:var(--shadow-soft);border-color:#98C1F3}
+
+    /* Hero */
+    .hero{min-height:100svh;display:flex;align-items:center;position:relative;overflow:hidden;background:radial-gradient(circle at 77% 34%,rgba(103,161,255,.24),transparent 25%),radial-gradient(circle at 15% 76%,rgba(174,239,229,.37),transparent 24%),linear-gradient(135deg,#F9FCFF 0%,#EFF7FF 48%,#F8FCFF 100%)}
+    .hero:before{content:"";position:absolute;inset:-15%;background:radial-gradient(circle at 23% 42%,rgba(37,99,235,.07),transparent 17%),radial-gradient(circle at 75% 27%,rgba(128,185,255,.2),transparent 18%),radial-gradient(circle at 72% 75%,rgba(218,202,255,.18),transparent 15%);filter:blur(12px);animation:aurora 18s ease-in-out infinite alternate;will-change:transform}
+    .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(250,253,255,.4),transparent 50%,rgba(224,240,255,.14));pointer-events:none}
+    @keyframes aurora{from{transform:translate3d(-1%,-1%,0) scale(1)}to{transform:translate3d(2%,2%,0) scale(1.06)}}
+    .hero-orbit{position:absolute;width:min(70vw,920px);aspect-ratio:1;border:1px solid rgba(37,99,235,.18);border-radius:50%;right:-10vw;top:50%;transform:translateY(-50%);box-shadow:inset 0 0 85px rgba(37,99,235,.035)}
+    .hero-orbit:after{content:"";position:absolute;inset:8%;border:1px dashed rgba(30,158,137,.22);border-radius:50%;animation:spin 42s linear infinite}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .particle-field{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+    .particle{position:absolute;width:var(--s);height:var(--s);left:var(--x);top:var(--y);border-radius:50%;background:var(--c);opacity:var(--o);box-shadow:0 0 12px var(--c);animation:drift var(--d) ease-in-out infinite alternate;animation-delay:var(--delay)}
+    @keyframes drift{to{transform:translate3d(var(--dx),var(--dy),0)}}
+    .hero-inner{width:min(var(--max),calc(100% - 40px));margin:auto;padding:84px 0 84px;display:grid;grid-template-columns:minmax(0,1.03fr) minmax(350px,.82fr);gap:clamp(28px,6vw,96px);align-items:center;position:relative;z-index:3}
+    .hero h1{font-size:clamp(3.7rem,7.5vw,7.8rem);max-width:770px;margin:18px 0 0;color:var(--ink)}
+    .hero h1 em{font-style:italic;color:var(--blue)}
+    .hero-sub{max-width:610px;color:#5B728D;font-size:clamp(1rem,1.4vw,1.13rem);line-height:1.72;margin:24px 0 0}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+    .hero-proof{display:flex;flex-wrap:wrap;gap:0;margin-top:32px;border-top:1px solid #CADDF1;border-bottom:1px solid #CADDF1}
+    .proof{padding:15px 20px 15px 0;margin:9px 20px 9px 0;border-right:1px solid #D7E6F4;min-width:128px}
+    .proof:last-child{border:0}
+    .proof b{display:block;font:700 .65rem/1.3 "DM Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
+    .proof span{display:block;color:#7C91A7;font-size:.72rem;margin-top:4px}
+    .bni-note{margin-top:21px;display:flex;align-items:center;gap:9px;color:#64809E;font-size:.76rem;font-weight:600}
+    .bni-dot{width:19px;height:19px;border-radius:50%;background:#E63139;color:#fff;display:grid;place-items:center;font-size:.47rem;font-weight:800}
+    .portrait-stage{min-height:500px;display:flex;align-items:flex-end;justify-content:center;position:relative}
+    .portrait-stage:before{content:"";position:absolute;inset:10% 4% 4%;background:radial-gradient(circle at 50% 35%,rgba(52,119,247,.16),transparent 35%);filter:blur(20px)}
+    .portrait-frame{position:relative;z-index:2;width:min(100%,470px);aspect-ratio:.93;overflow:hidden;border-radius:240px 240px 36px 36px;border:1px solid rgba(37,99,235,.42);background:#17365C;box-shadow:0 28px 68px rgba(41,92,147,.22),inset 0 0 0 10px rgba(255,255,255,.09);animation:portraitFloat 8s ease-in-out infinite alternate}
+    @keyframes portraitFloat{to{transform:translateY(-10px)}}
+    .portrait-frame:after{content:"";position:absolute;inset:auto 10px 10px;border-radius:190px 190px 24px 24px 0;height:46%;background:linear-gradient(180deg,transparent,rgba(15,45,83,.44));pointer-events:none}
+    .portrait-frame img{width:100%;height:100%;object-fit:cover;object-position:center 16%;filter:contrast(1.05) grayscale(100%);display:block}
+    .portrait-label{position:absolute;z-index:3;bottom:22px;left:24px;right:24px;display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+    .portrait-label b{font:700 .69rem/1.25 "DM Mono",monospace;color:#fff;letter-spacing:.09em;text-transform:uppercase}
+    .portrait-label span{color:#D8E8FF;font-size:.66rem;text-align:right}
+    .hero-scroll{position:absolute;z-index:3;bottom:27px;left:50%;transform:translateX(-50%);color:#7B94B2;font:500 .56rem/1 "DM Mono",monospace;letter-spacing:.14em;text-transform:uppercase;display:grid;justify-items:center;gap:9px}
+    .hero-scroll i{width:1px;height:34px;background:#C6DCF4;overflow:hidden}.hero-scroll i:after{content:"";display:block;width:1px;height:15px;background:var(--blue);animation:scrollmark 1.9s ease-in-out infinite}
+    @keyframes scrollmark{0%{transform:translateY(-16px)}70%,100%{transform:translateY(36px)}}
+    .hero-curve{position:absolute;z-index:2;left:0;right:0;bottom:-1px;width:100%;height:113px}
+
+    /* Trust rail */
+    .trust-rail{position:relative;z-index:3;border-top:1px solid #D6E6F5;border-bottom:1px solid #D6E6F5;background:rgba(255,255,255,.92);overflow:hidden}
+    .ticker{display:flex;width:max-content;animation:ticker 34s linear infinite}.ticker:hover{animation-play-state:paused}
+    .ticker-line{display:flex;align-items:center;gap:26px;padding:14px 13px;white-space:nowrap}
+    .ticker-item{font:700 .63rem/1 "DM Mono",monospace;letter-spacing:.105em;text-transform:uppercase;color:#5E7896}
+    .ticker-sep{width:5px;height:5px;border-radius:50%;background:var(--blue)}
+    @keyframes ticker{to{transform:translateX(-50%)}}
+
+    /* Coverage */
+    .cream{background:#fff;color:var(--ink)}
+    .cream .section-copy{color:#637B94}
+    .coverage-grid{margin-top:47px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .coverage-card{padding:26px;border:1px solid #DCE9F6;border-radius:24px;background:#fff;min-height:298px;display:flex;flex-direction:column;transition:transform .28s,box-shadow .28s,border .28s;position:relative;overflow:hidden}
+    .coverage-card:hover{transform:translateY(-7px);border-color:#A8CAFA;box-shadow:0 22px 44px rgba(52,102,163,.13)}
+    .coverage-card:before{content:"";position:absolute;width:170px;aspect-ratio:1;border-radius:50%;right:-78px;top:-82px}
+    .coverage-card.life:before{background:radial-gradient(circle,rgba(102,165,255,.26),transparent 68%)}
+    .coverage-card.health:before{background:radial-gradient(circle,rgba(74,194,169,.23),transparent 68%)}
+    .coverage-card.general:before{background:radial-gradient(circle,rgba(174,149,255,.24),transparent 68%)}
+    .category-icon{width:50px;height:50px;border:1px solid #A9C7ED;border-radius:15px;display:grid;place-items:center;color:var(--blue);position:relative;z-index:1;background:#F6FAFF}
+    .health .category-icon{border-color:#A8DDCF;color:var(--aqua-strong);background:#F1FCF8}
+    .general .category-icon{border-color:#CFC2FD;color:#7657DC;background:#F7F4FF}
+    .category-icon svg{width:25px;height:25px}
+    .coverage-card h3{font:600 clamp(1.78rem,2vw,2.15rem)/1.02 "Playfair Display",Georgia,serif;letter-spacing:-.04em;margin:25px 0 9px;color:var(--ink)}
+    .coverage-card p{color:#637A93;font-size:.9rem;line-height:1.62;margin:0;max-width:300px}
+    .coverage-meta{font:700 .59rem/1.45 "DM Mono",monospace;color:#4377C4;text-transform:uppercase;letter-spacing:.07em;margin-top:8px}
+    .coverage-card button{margin-top:auto;align-self:flex-start;padding:0;border:0;background:transparent;color:var(--blue);font:700 .68rem/1 "DM Mono",monospace;letter-spacing:.075em;text-transform:uppercase;cursor:pointer}
+    .coverage-card button:hover{text-decoration:underline;text-underline-offset:5px}
+
+    /* Service explorer */
+    .service-explorer{margin-top:18px;border-radius:26px;background:linear-gradient(135deg,#163967,#102A4B 52%,#0F3562);color:#fff;padding:clamp(24px,4vw,48px);position:relative;overflow:hidden;border:1px solid rgba(190,218,251,.3);box-shadow:0 22px 55px rgba(23,62,112,.2)}
+    .service-explorer:before{content:"";position:absolute;width:560px;height:560px;border-radius:50%;right:-250px;top:-280px;background:radial-gradient(circle,rgba(104,177,255,.28),transparent 66%)}
+    .service-explorer:after{content:"";position:absolute;width:370px;height:370px;border-radius:50%;left:-230px;bottom:-280px;background:radial-gradient(circle,rgba(76,210,178,.18),transparent 67%)}
+    .tab-list{display:flex;flex-wrap:wrap;gap:8px;border-bottom:1px solid rgba(204,228,255,.24);padding-bottom:17px;position:relative;z-index:1}
+    .service-tab{border:1px solid rgba(203,227,255,.28);border-radius:999px;background:transparent;color:#B7D0EE;padding:10px 13px;font:700 .64rem/1 "DM Mono",monospace;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:all .2s}
+    .service-tab:hover,.service-tab[aria-selected="true"]{border-color:#B9D6FF;background:rgba(255,255,255,.12);color:#fff}
+    .service-view{display:grid;grid-template-columns:.86fr 1.14fr;gap:30px;align-items:start;padding-top:31px;position:relative;z-index:1}
+    .service-view h3{font-size:clamp(2rem,4vw,4rem);margin:0;color:#fff}
+    .service-view p{color:#BFD4EB;line-height:1.72;max-width:430px;margin:14px 0 0}
+    .service-list{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+    .service-line{border:1px solid rgba(207,229,255,.19);background:rgba(255,255,255,.055);border-radius:14px;padding:15px;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:68px}
+    .service-line b{font-size:.86rem;line-height:1.25}.service-line a{color:#A8D5FF;font-size:.76rem;white-space:nowrap}.service-line a:hover{text-decoration:underline;text-underline-offset:4px}
+
+    /* Story / advisor */
+    .story-section{background:linear-gradient(180deg,#F4F9FF,#FFFFFF)}
+    .split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,8vw,120px);align-items:center}
+    .story-art{aspect-ratio:3/2;border:1px solid #C9DEF3;border-radius:29px;overflow:hidden;position:relative;background:#102D50;box-shadow:var(--shadow)}
+    .story-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;filter:saturate(.8) contrast(1.02);opacity:.92}
+    .story-art:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,43,79,.03),rgba(15,43,79,.76));pointer-events:none}
+    .story-caption{position:absolute;z-index:2;left:25px;right:25px;bottom:22px}.story-caption b{font:700 .64rem/1.4 "DM Mono",monospace;text-transform:uppercase;letter-spacing:.105em;color:#CBE3FF}.story-caption span{display:block;font:600 clamp(1.25rem,2vw,1.7rem)/1.15 "Playfair Display",Georgia,serif;margin-top:7px;color:#fff;max-width:370px}
+    .promise-list{display:grid;gap:0;margin:30px 0 0;padding:0;border-top:1px solid #D5E5F5}
+    .promise-list li{list-style:none;border-bottom:1px solid #D5E5F5;padding:16px 0 16px 31px;position:relative;color:#405B78;font-size:.92rem}
+    .promise-list li:before{content:"";position:absolute;left:0;top:26px;width:13px;height:1px;background:var(--blue)}
+
+    /* Claim care */
+    .claim-section{background:linear-gradient(145deg,#0D2A4D,#133D6A 56%,#12345B);color:#fff;overflow:hidden}
+    .claim-section:before{content:"";position:absolute;inset:0;background-image:linear-gradient(120deg,transparent 0%,rgba(192,224,255,.11) 45%,transparent 70%);transform:translateX(-80%);animation:slateSweep 15s ease-in-out infinite;pointer-events:none}
+    @keyframes slateSweep{0%,35%{transform:translateX(-80%)}65%,100%{transform:translateX(120%)}}
+    .claim-section .eyebrow{color:#A9D0FF}.claim-section .section-title{color:#fff}.claim-section .section-copy{color:#BBD1EA}
+    .claim-header{display:flex;justify-content:space-between;align-items:end;gap:30px}
+    .claim-note{max-width:340px;color:#C6DAEE;line-height:1.65;font-size:.88rem;margin:0 0 5px;padding:13px 14px;border:1px solid rgba(187,217,246,.23);border-radius:14px;background:rgba(255,255,255,.055)}
+    .claim-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-top:47px}
+    .claim-step{min-height:220px;border:1px solid rgba(202,227,252,.24);border-radius:22px;padding:21px;background:rgba(255,255,255,.055);display:flex;flex-direction:column;position:relative;overflow:hidden}
+    .claim-step:after{content:attr(data-no);position:absolute;right:14px;top:7px;font:500 4.5rem/1 "Playfair Display",serif;color:rgba(217,237,255,.055)}
+    .claim-step span{width:37px;height:37px;display:grid;place-items:center;border:1px solid rgba(174,211,255,.65);border-radius:50%;font:700 .62rem/1 "DM Mono",monospace;color:#CBE2FF}
+    .claim-step h3{font:600 1.42rem/1.05 "Playfair Display",Georgia,serif;letter-spacing:-.04em;margin:25px 0 9px;color:#fff}
+    .claim-step p{color:#BFD5ED;font-size:.83rem;line-height:1.6;margin:0}
+    .claim-bar{margin-top:17px;padding:17px 20px;border-radius:16px;border:1px solid rgba(150,232,211,.29);background:rgba(104,224,190,.08);display:flex;align-items:flex-start;gap:13px;color:#D0E9E3;font-size:.85rem;line-height:1.55}
+    .claim-bar svg{width:19px;height:19px;flex:0 0 auto;color:#7DE0C7;margin-top:2px}
+
+    /* Who I help */
+    .people-section{background:#fff}
+    .people-grid{margin-top:47px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .people-card{border-radius:22px;border:1px solid #DCE9F6;padding:24px;background:#fff;min-height:216px;position:relative;overflow:hidden;box-shadow:0 8px 19px rgba(42,88,145,.05)}
+    .people-card:after{content:"";position:absolute;width:145px;height:145px;border-radius:50%;bottom:-86px;right:-61px;background:radial-gradient(circle,rgba(89,152,255,.18),transparent 70%)}
+    .people-card:nth-child(2):after{background:radial-gradient(circle,rgba(87,210,181,.17),transparent 70%)}.people-card:nth-child(3):after{background:radial-gradient(circle,rgba(188,167,255,.19),transparent 70%)}
+    .people-card .num{font:700 .62rem/1 "DM Mono",monospace;color:#4A85DF;letter-spacing:.1em}.people-card h3{font:600 1.65rem/1.08 "Playfair Display",Georgia,serif;letter-spacing:-.035em;margin:20px 0 10px;color:var(--ink)}.people-card p{color:#617992;font-size:.85rem;line-height:1.62;margin:0;max-width:292px}
+
+    /* Risk snapshot */
+    .snapshot-section{background:linear-gradient(145deg,#EEF7FF,#F8FCFF 52%,#EDF9F5)}
+    .snapshot-grid{display:grid;grid-template-columns:.82fr 1.18fr;gap:clamp(30px,7vw,100px);align-items:center}
+    .snapshot-title{font-size:clamp(2.45rem,4.6vw,4.8rem);margin:15px 0 0}
+    .snapshot-tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
+    .snapshot-tab{min-height:128px;border:1px solid #DCE9F6;border-radius:18px;padding:17px;text-align:left;background:#fff;cursor:pointer;transition:transform .2s,box-shadow .2s,border .2s}
+    .snapshot-tab:hover,.snapshot-tab.active{transform:translateY(-3px);box-shadow:var(--shadow-soft);border-color:#9FC4F5;background:#F9FCFF}
+    .snapshot-tab svg{width:25px;height:25px;color:var(--blue)}
+    .snapshot-tab h3{margin:13px 0 5px;font-size:.88rem;color:#244565}.snapshot-tab p{margin:0;color:#7990A8;font-size:.69rem;line-height:1.45}
+    .snapshot-result{margin-top:14px;padding:22px;background:linear-gradient(135deg,#EAF4FF,#FBFDFF 60%,#EAF9F4);border:1px solid #D1E5FA;border-radius:21px}
+    .snapshot-label{font:700 .59rem/1 "DM Mono",monospace;color:var(--blue);letter-spacing:.11em;text-transform:uppercase}.snapshot-result h3{font:600 1.82rem/1 "Playfair Display",Georgia,serif;letter-spacing:-.04em;margin:10px 0;color:var(--ink)}.snapshot-result p{color:#627D99;font-size:.84rem;line-height:1.56;margin:0}.snapshot-result .cta-primary{min-height:44px;margin-top:16px;font-size:.71rem}
+
+    /* The page now uses a lighter, simpler structure with the old research/reviews
+       styles removed entirely. */
+
+    /* Coverage review band */
+    .review-band{padding:clamp(55px,7vw,82px) 0;background:linear-gradient(105deg,#DFF0FF,#FBFDFF 48%,#E3F8F1);color:var(--ink);position:relative;overflow:hidden}
+    .review-band:before{content:"";position:absolute;inset:0;background-image:linear-gradient(125deg,transparent 0 45%,rgba(37,99,235,.07) 45.2%,transparent 45.4%),linear-gradient(55deg,transparent 0 65%,rgba(30,158,137,.06) 65.2%,transparent 65.4%);background-size:220px 220px;opacity:.85}
+    .review-inner{display:flex;align-items:center;justify-content:space-between;gap:30px;position:relative;z-index:1}.review-inner h2{font-size:clamp(2.2rem,4.4vw,4.5rem);max-width:620px;margin:14px 0 0;color:var(--ink)}.review-inner p{color:#5B748E;max-width:600px;line-height:1.7;margin:17px 0 0}.review-signals{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:23px}.signal{border-left:1px solid rgba(39,92,148,.2);padding-left:13px;color:#4B6885;font-size:.76rem;line-height:1.45}.signal b{display:block;font:700 .58rem/1 "DM Mono",monospace;color:#3975C7;text-transform:uppercase;letter-spacing:.09em;margin-bottom:5px}.review-cta{flex:0 0 auto;min-width:225px}
+
+    /* FAQ */
+    .faq-section{background:#fff}
+    .faq-grid{margin-top:45px;display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(28px,7vw,110px);align-items:start}
+    .faq-side{padding:25px;border-left:1px solid #D3E4F6;background:linear-gradient(90deg,rgba(67,135,226,.06),transparent)}.faq-side p{color:#66809B;line-height:1.72;font-size:.89rem;margin:15px 0 0}.faq-side a{display:inline-block;color:var(--blue);font:700 .68rem/1 "DM Mono",monospace;letter-spacing:.08em;text-transform:uppercase;margin-top:24px}.faq-side a:hover{text-decoration:underline;text-underline-offset:5px}
+    .faq-list{border-top:1px solid #D4E4F4}.faq-item{border-bottom:1px solid #D4E4F4}.faq-trigger{width:100%;padding:19px 0;background:transparent;border:0;color:#2A4665;text-align:left;display:flex;justify-content:space-between;gap:20px;align-items:center;cursor:pointer;font:600 clamp(1.05rem,1.6vw,1.3rem)/1.25 "Playfair Display",Georgia,serif;letter-spacing:-.025em}.faq-trigger i{font:400 1.35rem/1 "DM Sans",sans-serif;color:var(--blue);transition:transform .26s}.faq-item.open .faq-trigger i{transform:rotate(45deg)}.faq-answer{height:0;overflow:hidden;transition:height .32s}.faq-answer div{padding:0 35px 20px 0;color:#6D849D;font-size:.88rem;line-height:1.72;max-width:700px}
+
+    /* Final & footer */
+    .final{background:radial-gradient(circle at 50% 115%,rgba(105,169,255,.42),transparent 43%),linear-gradient(155deg,#0E2A4C,#133B68);text-align:center;color:#fff}.final .section-title{max-width:900px;margin-inline:auto;font-size:clamp(3.2rem,8vw,8rem);color:#fff}.final p{color:#C6D9F0;max-width:530px;margin:22px auto 0;line-height:1.68}.final .eyebrow{justify-content:center;color:#B9D9FF}.final .eyebrow:after{content:"";display:inline-block;width:25px;height:1px;background:currentColor;opacity:.8}.final .cta-primary{margin-top:30px;min-height:63px;padding:0 25px;font-size:1rem;background:#fff;color:#1F5EC8;border-color:#fff}.final .cta-primary:hover{background:#EAF4FF}
+    footer{background:#0B213D;border-top:1px solid rgba(194,220,248,.18);padding:54px 0 24px;color:#D9E8F6}.footer-grid{display:grid;grid-template-columns:1fr .9fr;gap:44px}.footer-title{font:700 .63rem/1 "DM Mono",monospace;letter-spacing:.11em;text-transform:uppercase;color:#AFCFFF;margin:0 0 17px}.footer-copy,.footer-link{display:block;color:#A9BFDB;font-size:.77rem;line-height:1.75;margin:0}.footer-link:hover{color:#fff}.footer-bottom{border-top:1px solid rgba(255,255,255,.1);margin-top:37px;padding-top:17px;display:flex;justify-content:space-between;gap:16px;color:#829EBE;font-size:.66rem}.footer-bottom span:last-child{color:#8FA9C6}
+    .social-row{display:flex;gap:7px;margin-top:19px}.social-link{width:29px;height:29px;border-radius:9px;border:1px solid rgba(188,218,248,.28);display:grid;place-items:center;color:#CBE1FB;font:700 .67rem/1 "DM Mono",monospace;transition:background .2s,color .2s}.social-link:hover{background:#2868EF;color:#fff}
+    .wa-fab,.call-fab{position:fixed;z-index:95;bottom:18px;display:flex;align-items:center;gap:10px;min-height:53px;padding:0 16px;border-radius:999px;color:#073D20;box-shadow:0 14px 34px rgba(21,115,66,.22);font-weight:800;font-size:.78rem;transition:transform .2s,box-shadow .2s;animation:fabulous 7s ease-in-out infinite}
+    .wa-fab{right:18px;background:var(--wa)}
+    .call-fab{left:18px;background:#fff;border:1px solid #CFE0F3;color:var(--ink);box-shadow:0 14px 34px rgba(31,78,134,.16)}
+    .wa-fab:hover,.call-fab:hover{transform:translateY(-4px)}
+    .wa-fab:hover{box-shadow:0 19px 42px rgba(37,211,102,.3)}
+    .call-fab:hover{box-shadow:0 18px 38px rgba(31,78,134,.22)}
+    .wa-fab svg,.call-fab svg{width:21px;height:21px;flex:0 0 auto}
+    .wa-fab span,.call-fab span{max-width:0;overflow:hidden;white-space:nowrap;transition:max-width .28s}
+    .wa-fab:hover span,.wa-fab:focus span,.call-fab:hover span,.call-fab:focus span{max-width:150px}
+    @keyframes fabulous{0%,85%,100%{box-shadow:0 14px 34px rgba(21,115,66,.22)}90%{box-shadow:0 0 0 12px rgba(37,211,102,0)}94%{box-shadow:0 0 0 0 rgba(37,211,102,.23)}}
+    .to-top{position:fixed;right:19px;bottom:82px;z-index:94;width:41px;height:41px;border:1px solid #CDE1F4;background:rgba(255,255,255,.9);border-radius:13px;color:var(--blue);box-shadow:var(--shadow-soft);cursor:pointer;opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .2s,transform .2s}.to-top.show{opacity:1;transform:translateY(0);pointer-events:auto}
+
+    /* Source dialog */
+    dialog{border:0;padding:0;width:min(600px,calc(100% - 32px));border-radius:22px;box-shadow:0 28px 75px rgba(11,43,81,.28);background:#fff;color:var(--text)}
+    dialog::backdrop{background:rgba(13,45,82,.43);backdrop-filter:blur(4px)}
+    .modal-card{padding:30px;position:relative}.modal-close{position:absolute;right:16px;top:16px;width:35px;height:35px;border:1px solid #DCEAF7;background:#fff;border-radius:11px;color:var(--blue);cursor:pointer}.modal-type{font:700 .59rem/1 "DM Mono",monospace;letter-spacing:.11em;text-transform:uppercase;color:var(--blue)}.modal-card h2{font:600 2.4rem/.98 "Playfair Display",Georgia,serif;letter-spacing:-.045em;color:#243F61;margin:11px 38px 13px 0}.modal-card p{color:#6B829B;line-height:1.6;font-size:.82rem}.citation-box{margin-top:20px;padding:16px;border:1px solid #D8E8F7;border-radius:14px;background:#F8FBFF}.citation-label{font:700 .55rem/1 "DM Mono",monospace;letter-spacing:.09em;text-transform:uppercase;color:#7690AE}.citation-value{margin-top:6px;color:#3D5D7D;font-size:.74rem;line-height:1.55;word-break:break-word}.modal-card .cta-primary{margin-top:20px;min-height:44px;font-size:.71rem}
+
+    /* Animation */
+    .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.72,.2,1),transform .7s cubic-bezier(.2,.72,.2,1)}.reveal.seen{opacity:1;transform:translateY(0)}.reveal[data-delay="1"]{transition-delay:80ms}.reveal[data-delay="2"]{transition-delay:160ms}.reveal[data-delay="3"]{transition-delay:240ms}
+
+    @media(max-width:960px){
+      .hero-inner{grid-template-columns:1fr;gap:18px;padding-top:70px}.hero-copy{order:2}.portrait-stage{order:1;min-height:340px;justify-content:flex-end}.portrait-frame{width:min(76vw,390px);aspect-ratio:1.02}.hero h1{font-size:clamp(3.45rem,10vw,6rem)}.hero-orbit{width:92vw;right:-26vw;top:23%}.hero-scroll{display:none}.coverage-grid{grid-template-columns:1fr}.coverage-card{min-height:238px}.service-view,.split,.faq-grid,.snapshot-grid{grid-template-columns:1fr}.service-list{grid-template-columns:repeat(2,1fr)}.claim-steps{grid-template-columns:repeat(2,1fr)}.people-grid{grid-template-columns:1fr 1fr}.review-inner{display:block}.review-cta{margin-top:27px}.footer-grid{grid-template-columns:1fr 1fr}.footer-grid>div:last-child{grid-column:1/-1}.claim-header{display:block}.claim-note{margin-top:18px}
+    }
+    @media(max-width:620px){
+      .container,.hero-inner{width:min(100% - 30px,var(--max))}.hero-inner{padding:52px 0 59px}.portrait-stage{min-height:302px;justify-content:center}.portrait-frame{width:min(91vw,360px)}.hero h1{font-size:clamp(3rem,14.8vw,4.75rem)}.hero-sub{font-size:.97rem}.hero-actions{display:grid;grid-template-columns:1fr}.hero-actions a{width:100%}.proof{padding:12px 14px 12px 0;margin:6px 14px 6px 0;min-width:105px}.proof b{font-size:.61rem}.section{padding:72px 0}.section-title{font-size:clamp(2.42rem,11.5vw,4rem)}.coverage-grid{margin-top:34px}.service-explorer{padding:22px 17px}.service-view{padding-top:25px}.service-list{grid-template-columns:1fr}.service-line{min-height:63px}.claim-steps{grid-template-columns:1fr}.claim-step{min-height:174px}.people-grid{grid-template-columns:1fr}.snapshot-tabs{grid-template-columns:1fr}.review-signals{grid-template-columns:1fr;gap:12px}.signal{padding:0 0 0 11px}.faq-side{padding:17px}.footer-grid{grid-template-columns:1fr;gap:31px}.footer-grid>div:last-child{grid-column:auto}.footer-bottom{display:block;line-height:1.65}.footer-bottom span:last-child{display:block;margin-top:4px}.wa-fab{right:12px;bottom:12px;min-height:50px;padding:0 14px}.call-fab{left:12px;bottom:12px;min-height:50px;padding:0 14px}.wa-fab span,.call-fab span{max-width:130px}.final .cta-primary{width:100%}.hero-proof{margin-top:26px}.to-top{right:13px;bottom:75px}
+    }
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}.particle-field,.hero-orbit:after{display:none}.reveal{opacity:1;transform:none}}
+  </style>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="progress" id="progress"></div>
+
+  <main id="main">
+    <section class="hero noise soft-grid" id="top" aria-labelledby="heroTitle">
+      <div class="hero-orbit" aria-hidden="true"></div>
+      <div class="particle-field" aria-hidden="true">
+        <i class="particle" style="--x:8%;--y:19%;--s:3px;--c:#4D91FF;--o:.57;--d:7s;--delay:-1s;--dx:18px;--dy:-12px"></i>
+        <i class="particle" style="--x:14%;--y:59%;--s:2px;--c:#1E9E89;--o:.44;--d:9s;--delay:-5s;--dx:12px;--dy:17px"></i>
+        <i class="particle" style="--x:33%;--y:13%;--s:2px;--c:#4D91FF;--o:.42;--d:10s;--delay:-3s;--dx:-14px;--dy:18px"></i>
+        <i class="particle" style="--x:49%;--y:76%;--s:3px;--c:#DEAC4D;--o:.30;--d:8s;--delay:-2s;--dx:17px;--dy:-15px"></i>
+        <i class="particle" style="--x:67%;--y:15%;--s:2px;--c:#1E9E89;--o:.55;--d:7s;--delay:-4s;--dx:-13px;--dy:13px"></i>
+        <i class="particle" style="--x:83%;--y:67%;--s:3px;--c:#4D91FF;--o:.47;--d:11s;--delay:-6s;--dx:10px;--dy:-16px"></i>
+        <i class="particle" style="--x:91%;--y:25%;--s:2px;--c:#DEAC4D;--o:.42;--d:8s;--delay:-1s;--dx:-17px;--dy:9px"></i>
+        <i class="particle" style="--x:61%;--y:43%;--s:2px;--c:#927BE8;--o:.32;--d:10s;--delay:-5s;--dx:15px;--dy:12px"></i>
+      </div>
+
+      <div class="hero-inner">
+        <div class="hero-copy reveal">
+          <p class="eyebrow">Trusted advice. Clear protection.</p>
+          <h1 class="display" id="heroTitle">Protection,<br><em>personally</em> handled.</h1>
+          <p class="hero-sub">Premium, plain-spoken insurance guidance for families, professionals and business owners across life, health and general cover.</p>
+          <div class="hero-actions">
+            <a class="cta-primary wa-generic" href="https://wa.me/919895313206" target="_blank" rel="noopener"><span>Chat on WhatsApp</span><span aria-hidden="true">→</span></a>
+            <a class="cta-ghost" href="#coverage"><span>Explore what I cover</span><span aria-hidden="true">↓</span></a>
+          </div>
+          <div class="hero-proof" aria-label="Service principles">
+            <div class="proof"><b>Life · Health · General</b><span>One advisor. Three protection lines.</span></div>
+            <div class="proof"><b>Trivandrum, Kerala</b><span>Local guidance. NRI-friendly support.</span></div>
+            <div class="proof"><b>Claim-day mindset</b><span>Support after the sale, not only before it.</span></div>
+          </div>
+          <p class="bni-note"><span class="bni-dot">BNI</span> Member, Business Network International · Trivandrum</p>
+        </div>
+
+        <div class="portrait-stage reveal" data-delay="1">
+          <figure class="portrait-frame">
+            <img src="abhiram-profile.jpg.jpeg" alt="Abhiram Suseel speaking at an event" loading="lazy" />
+            <figcaption class="portrait-label"><b>Abhiram Suseel</b><span>Life · Health · General</span></figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="hero-scroll" aria-hidden="true"><span>Scroll</span><i></i></div>
+      <svg class="hero-curve" viewBox="0 0 1440 113" preserveAspectRatio="none" aria-hidden="true"><path fill="#FFFFFF" d="M0,75 C230,113 426,21 730,69 C1014,114 1207,27 1440,74 L1440,113 L0,113 Z"/></svg>
+    </section>
+
+    <section class="trust-rail" aria-label="Insurance relationships and approach">
+      <div class="ticker">
+        <div class="ticker-line">
+          <span class="ticker-item">Axis Max Life Insurance</span><i class="ticker-sep"></i>
+          <span class="ticker-item">ManipalCigna Health Insurance</span><i class="ticker-sep"></i>
+          <span class="ticker-item">Leading general insurers based on fit</span><i class="ticker-sep"></i>
+          <span class="ticker-item">BNI Trivandrum</span><i class="ticker-sep"></i>
+          <span class="ticker-item">Clear advice before policy issue</span><i class="ticker-sep"></i>
+          <span class="ticker-item">Claim guidance after policy issue</span><i class="ticker-sep"></i>
+        </div>
+        <div class="ticker-line" aria-hidden="true">
+          <span class="ticker-item">Axis Max Life Insurance</span><i class="ticker-sep"></i>
+          <span class="ticker-item">ManipalCigna Health Insurance</span><i class="ticker-sep"></i>
+          <span class="ticker-item">Leading general insurers based on fit</span><i class="ticker-sep"></i>
+          <span class="ticker-item">BNI Trivandrum</span><i class="ticker-sep"></i>
+          <span class="ticker-item">Clear advice before policy issue</span><i class="ticker-sep"></i>
+          <span class="ticker-item">Claim guidance after policy issue</span><i class="ticker-sep"></i>
+        </div>
+      </div>
+    </section>
+
+    <section class="section cream" id="coverage" aria-labelledby="coverageTitle">
+      <div class="container">
+        <div class="reveal">
+          <p class="eyebrow">Complete protection. One relationship.</p>
+          <h2 class="display section-title" id="coverageTitle">A clean view across every important risk.</h2>
+          <p class="section-copy">No one should be left stitching together policies from different places without anyone looking at the full picture. These three lines work together.</p>
+        </div>
+
+        <div class="coverage-grid">
+          <article class="coverage-card life reveal" data-delay="1">
+            <div class="category-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 21s8-4 8-10V5l-8-3-8 3v6c0 6 8 10 8 10Z"/><path d="M8.5 12.5 11 15l4.7-5"/></svg></div>
+            <h3>Life insurance</h3>
+            <div class="coverage-meta">Axis Max Life Insurance</div>
+            <p>Income protection, savings, wealth, retirement and child goals built around the people who depend on you.</p>
+          <button type="button" class="open-service" data-target="life">Explore life cover →</button>
+          </article>
+
+          <article class="coverage-card health reveal" data-delay="2">
+            <div class="category-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 21s-7-4.4-7-10.1C5 8.2 6.9 6 9.5 6c1.5 0 2.3.6 2.5 1.1C12.2 6.6 13 6 14.5 6 17.1 6 19 8.2 19 10.9 19 16.6 12 21 12 21Z"/><path d="M12 9v5m-2.5-2.5h5"/></svg></div>
+            <h3>Health insurance</h3>
+            <div class="coverage-meta">ManipalCigna Health Insurance</div>
+            <p>Family cover, parents' cover, high medical bills and the costs that should never empty your savings.</p>
+          <button type="button" class="open-service" data-target="health">Explore health cover →</button>
+          </article>
+
+          <article class="coverage-card general reveal" data-delay="3">
+            <div class="category-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 20V8l8-5 8 5v12M9 20v-5h6v5M8 11h.01M16 11h.01"/></svg></div>
+            <h3>General insurance</h3>
+            <div class="coverage-meta">Multi-insurer, best-fit approach</div>
+            <p>Motor, travel, home, shop, fire, marine and liability cover placed with the right insurer for your actual risk.</p>
+          <button type="button" class="open-service" data-target="general">Explore general cover →</button>
+          </article>
+        </div>
+
+        <section class="service-explorer reveal" aria-labelledby="explorerTitle">
+          <div class="tab-list" role="tablist" aria-label="Insurance service categories">
+            <button class="service-tab" role="tab" id="tab-life" aria-selected="true" aria-controls="panel-life" data-service="life">Life</button>
+            <button class="service-tab" role="tab" id="tab-health" aria-selected="false" aria-controls="panel-health" data-service="health">Health</button>
+            <button class="service-tab" role="tab" id="tab-general" aria-selected="false" aria-controls="panel-general" data-service="general">General</button>
+          </div>
+          <div class="service-view" id="serviceView"></div>
+        </section>
+      </div>
+    </section>
+
+    <section class="section story-section" id="approach" aria-labelledby="approachTitle">
+      <div class="container split">
+        <figure class="story-art reveal">
+          <img src="advisor-consultation.png" alt="Insurance advisor discussing family protection with clients" loading="lazy" />
+          <figcaption class="story-caption"><b>Family protection is not paperwork.</b><span>It is the relief of knowing a difficult day has a plan.</span></figcaption>
+        </figure>
+        <div class="reveal" data-delay="1">
+          <p class="eyebrow">Why families keep his number saved</p>
+          <h2 class="display section-title" id="approachTitle">Policies are tools. The advisor is the support system.</h2>
+          <p class="section-copy">A policy is only as useful as the clarity before you buy it and the help you receive when you need to use it. Abhiram starts with your income, liabilities, family, medical history, existing covers and practical risks.</p>
+          <ul class="promise-list">
+            <li>Life and health decisions explained in plain language</li>
+            <li>General insurers compared on fit, not only on price</li>
+            <li>Yearly reviews to keep cover relevant as life changes</li>
+            <li>Personal claim guidance from checklist to follow-up</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section claim-section noise" id="claim-care" aria-labelledby="claimTitle">
+      <div class="container">
+        <div class="claim-header">
+          <div class="reveal">
+            <p class="eyebrow">Claim support is a process, not a promise</p>
+            <h2 class="display section-title" id="claimTitle">A calm sequence for days that are not calm.</h2>
+            <p class="section-copy">Claims are assessed by the respective insurer, based on policy terms, documents and facts. My role is to help you move through the process correctly and clearly.</p>
+          </div>
+          <p class="claim-note reveal">This section intentionally avoids invented settlement figures. Real, consented and anonymised claim stories can be added later through the Claim Ledger system.</p>
+        </div>
+
+        <div class="claim-steps">
+          <article class="claim-step reveal" data-no="01"><span>01</span><h3>Document</h3><p>Get the admission, incident or loss details in order. Good claims begin with complete information.</p></article>
+          <article class="claim-step reveal" data-no="02" data-delay="1"><span>02</span><h3>File correctly</h3><p>Use the right form, checklist and supporting documents for the cover involved.</p></article>
+          <article class="claim-step reveal" data-no="03" data-delay="2"><span>03</span><h3>Follow up</h3><p>Track the stage, respond to requests, and keep the client clear on what is happening.</p></article>
+          <article class="claim-step reveal" data-no="04" data-delay="3"><span>04</span><h3>Stay informed</h3><p>Explain the next step without pretending every outcome is automatic. Because it is not.</p></article>
+        </div>
+
+        <div class="claim-bar reveal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 21s-7-4.4-7-10.1C5 8.2 6.9 6 9.5 6c1.5 0 2.3.6 2.5 1.1C12.2 6.6 13 6 14.5 6 17.1 6 19 8.2 19 10.9 19 16.6 12 21 12 21Z"/><path d="M12 9v5m-2.5-2.5h5"/></svg>
+          <span>Need help with a claim checklist? Start on WhatsApp. You will get practical next steps, not a generic “please contact customer care” escape hatch.</span>
+          <a class="cta-soft" data-wa="claim" href="https://wa.me/919895313206" target="_blank" rel="noopener">Claim support →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section people-section" id="who-i-help" aria-labelledby="peopleTitle">
+      <div class="container">
+        <div class="reveal">
+          <p class="eyebrow">Protection changes with life</p>
+          <h2 class="display section-title" id="peopleTitle">Designed for the people carrying the most.</h2>
+          <p class="section-copy">Your insurance should match the responsibilities you have now, not the life you had when a policy was first purchased.</p>
+        </div>
+        <div class="people-grid">
+          <article class="people-card reveal" data-delay="1"><span class="num">01 / Salaried professionals</span><h3>Income has people attached to it.</h3><p>For those building a family, paying EMIs, funding goals and gradually becoming financially responsible for more than themselves.</p></article>
+          <article class="people-card reveal" data-delay="2"><span class="num">02 / NRI families</span><h3>Distance should not create protection gaps.</h3><p>For overseas earners with parents, property, loans or dependants in Kerala who need guidance that feels local.</p></article>
+          <article class="people-card reveal" data-delay="3"><span class="num">03 / Business owners</span><h3>Your business has risks beyond revenue.</h3><p>For owners who need to think about people, property, travel, stock, liability, continuity and their own family protection.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section snapshot-section" id="snapshot" aria-labelledby="snapshotTitle">
+      <div class="container snapshot-grid">
+        <div class="reveal">
+          <p class="eyebrow">Start where life is happening now</p>
+          <h2 class="display snapshot-title" id="snapshotTitle">A smarter first conversation.</h2>
+          <p class="section-copy">Choose the situation closest to yours. The website turns it into a clear WhatsApp starting point instead of making visitors navigate a maze for sport.</p>
+        </div>
+        <div class="reveal">
+          <div class="snapshot-tabs" role="tablist" aria-label="Choose your current life stage">
+            <button class="snapshot-tab active" type="button" data-stage="professional" role="tab" aria-selected="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="6" width="16" height="14" rx="2"/><path d="M8 6V4h8v2M4 11h16M10 14h4"/></svg><h3>Working professional</h3><p>Income, goals and new responsibilities.</p>
+            </button>
+            <button class="snapshot-tab" type="button" data-stage="nri" role="tab" aria-selected="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c2.2 2.2 3.3 4.9 3.3 8S14.2 17.8 12 20M12 4C9.8 6.2 8.7 8.9 8.7 12s1.1 5.8 3.3 8"/></svg><h3>NRI family</h3><p>Parents, loans and life back home.</p>
+            </button>
+            <button class="snapshot-tab" type="button" data-stage="business" role="tab" aria-selected="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 20V7l8-4 8 4v13M9 20v-5h6v5M8 10h.01M16 10h.01"/></svg><h3>Business owner</h3><p>Assets, people and continuity.</p>
+            </button>
+            <button class="snapshot-tab" type="button" data-stage="parents" role="tab" aria-selected="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="9" r="4"/><path d="M5 21v-2a7 7 0 0 1 14 0v2M4 11H2m20 0h-2"/></svg><h3>Parents' cover review</h3><p>Health, history and ageing well.</p>
+            </button>
+          </div>
+          <div class="snapshot-result" id="snapshotResult" aria-live="polite">
+            <span class="snapshot-label" id="snapshotLabel">Working professional</span>
+            <h3 id="snapshotHeading">Protect the income behind every plan.</h3>
+            <p id="snapshotCopy">Start with income replacement, health cover adequacy, major goals, and liabilities that would not pause if your salary did.</p>
+            <a class="cta-primary" id="snapshotCTA" href="https://wa.me/919895313206" target="_blank" rel="noopener">Start this review on WhatsApp →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="review-band" aria-labelledby="reviewTitle">
+      <div class="container review-inner">
+        <div class="reveal">
+          <p class="eyebrow">Annual cover review</p>
+          <h2 class="display" id="reviewTitle">Life changes. Your cover should notice.</h2>
+          <p>A marriage, child, loan, business move, return from abroad or parents getting older can quietly change what needs protecting. Review before a crisis forces the question.</p>
+          <div class="review-signals">
+            <div class="signal"><b>Life</b>Income, loans, family goals</div>
+            <div class="signal"><b>Health</b>Limits, top-ups, parents</div>
+            <div class="signal"><b>General</b>Assets, travel, business risks</div>
+          </div>
+        </div>
+        <a class="cta-primary review-cta wa-generic reveal" href="https://wa.me/919895313206" target="_blank" rel="noopener">Review my insurance →</a>
+      </div>
+    </section>
+
+    <section class="section faq-section" id="questions" aria-labelledby="faqTitle">
+      <div class="container">
+        <div class="reveal">
+          <p class="eyebrow">Common questions</p>
+          <h2 class="display section-title" id="faqTitle">Straight answers before you decide.</h2>
+        </div>
+        <div class="faq-grid">
+          <aside class="faq-side reveal">
+            <p>Insurance has enough jargon and enough badly explained conditions. This page is designed to make the early questions easier, before you open a brochure that behaves like a legal thriller.</p>
+            <a class="wa-generic" href="https://wa.me/919895313206" target="_blank" rel="noopener">Ask Abhiram directly →</a>
+          </aside>
+          <div class="faq-list reveal">
+            <article class="faq-item"><button class="faq-trigger" aria-expanded="false" aria-controls="faq1"><span>Why speak to an advisor if I can buy online?</span><i aria-hidden="true">+</i></button><div class="faq-answer" id="faq1"><div>Online works when you already know the exact cover you need. An advisor helps connect cover to income, dependants, liabilities, health history, existing policies and claim-time documentation.</div></div></article>
+            <article class="faq-item"><button class="faq-trigger" aria-expanded="false" aria-controls="faq2"><span>Will you help when there is a claim?</span><i aria-hidden="true">+</i></button><div class="faq-answer" id="faq2"><div>Yes. I help organise documents, identify the correct process, file properly, follow up and keep communication clear. Final decisions remain subject to the respective insurer's policy terms, documents and claim assessment.</div></div></article>
+            <article class="faq-item"><button class="faq-trigger" aria-expanded="false" aria-controls="faq3"><span>Can my existing health cover be reviewed or ported?</span><i aria-hidden="true">+</i></button><div class="faq-answer" id="faq3"><div>Yes, it can be reviewed. Portability depends on policy conditions, continuity, timing and underwriting. A move should be assessed carefully, not simply because a new policy looks more decorative on a comparison page.</div></div></article>
+            <article class="faq-item"><button class="faq-trigger" aria-expanded="false" aria-controls="faq4"><span>How do you select a general insurer?</span><i aria-hidden="true">+</i></button><div class="faq-answer" id="faq4"><div>The right insurer depends on the actual risk: asset type, use, location, exclusions, add-ons, service requirements, claim process and price. Lowest premium alone rarely tells the whole story.</div></div></article>
+            <article class="faq-item"><button class="faq-trigger" aria-expanded="false" aria-controls="faq5"><span>What do I pay for advisory support?</span><i aria-hidden="true">+</i></button><div class="faq-answer" id="faq5"><div>There is no separate advisory fee for standard policy discussion. Advisors are compensated as per the insurer or intermediary arrangement. Premium and policy terms remain subject to the respective insurer's product rules.</div></div></article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section final noise" aria-labelledby="finalTitle">
+      <div class="container reveal">
+        <p class="eyebrow">One clear next step</p>
+        <h2 class="display section-title" id="finalTitle">One WhatsApp away.</h2>
+        <p>Tell Abhiram what is changing in your life. The right question usually appears before the right policy does.</p>
+        <a class="cta-primary wa-generic" href="https://wa.me/919895313206" target="_blank" rel="noopener">Chat with Abhiram now →</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3 class="footer-title">Abhiram Suseel</h3>
+          <p class="footer-copy">Insurance Advisor<br>Trivandrum, Kerala, India</p>
+        </div>
+        <div>
+          <h3 class="footer-title">Reach out</h3>
+          <a class="footer-link wa-generic" href="https://wa.me/919895313206" target="_blank" rel="noopener">Chat on WhatsApp</a>
+          <a class="footer-link" href="tel:+919895313206">+91 9895313206</a>
+        </div>
+      </div>
+      <div class="footer-bottom"><span>© <span id="year"></span> Abhiram Suseel. All rights reserved.</span><span>Designed for clarity. Built for responsible decisions.</span></div>
+    </div>
+  </footer>
+
+  <a class="wa-fab wa-generic" href="https://wa.me/919895313206" target="_blank" rel="noopener" aria-label="Chat with Abhiram on WhatsApp">
+    <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16.02 3.2a12.71 12.71 0 0 0-10.91 19.23L3.2 28.8l6.52-1.85A12.79 12.79 0 1 0 16.02 3.2Zm0 23.32c-2 0-3.95-.54-5.65-1.57l-.4-.24-3.87 1.1 1.12-3.77-.26-.39a10.74 10.74 0 1 1 9.06 4.87Zm5.89-8.06c-.32-.16-1.9-.94-2.2-1.04-.29-.1-.5-.16-.72.16-.21.32-.82 1.04-1 1.25-.18.22-.37.24-.68.08-.32-.16-1.33-.49-2.54-1.56-.94-.84-1.57-1.87-1.75-2.19-.18-.32-.02-.49.14-.65.14-.14.31-.37.47-.55.16-.18.21-.31.32-.52.1-.21.05-.39-.03-.55-.08-.16-.72-1.73-.98-2.37-.26-.62-.52-.53-.72-.54h-.61c-.21 0-.55.08-.84.39-.29.32-1.1 1.08-1.1 2.64s1.13 3.07 1.29 3.28c.16.21 2.22 3.38 5.37 4.74.75.32 1.34.51 1.8.65.76.24 1.45.2 2 .12.61-.09 1.9-.78 2.17-1.54.27-.76.27-1.41.19-1.54-.08-.14-.29-.22-.61-.38Z"/></svg>
+    <span>Chat with Abhiram</span>
+  </a>
+  <a class="call-fab" href="tel:9895313206" aria-label="Call Abhiram">
+    <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M11.7 4.5c.7-.7 1.8-.8 2.7-.3l3 1.6c.8.4 1.3 1.3 1.1 2.2l-.9 4c-.1.5 0 1 .4 1.4l2.5 2.5c.4.4.9.5 1.4.4l4-.9c.9-.2 1.8.3 2.2 1.1l1.6 3c.5.9.4 2-.3 2.7l-1.7 1.7c-1.5 1.5-3.8 2-5.8 1.3-3.9-1.3-8.3-4.2-12-7.9s-6.6-8.1-7.9-12C3.2 7.3 3.7 5 5.2 3.5L6.9 1.8c.7-.7 1.8-.8 2.7-.3l3 1.6c.8.4 1.3 1.3 1.1 2.2l-.7 3.1c-.1.6.1 1.2.5 1.6l1.6 1.6c.4.4 1 .6 1.6.5l3.1-.7c.9-.2 1.8.3 2.2 1.1l1.6 3c.5.9.4 2-.3 2.7l-.8.8"/></svg>
+    <span>Call</span>
+  </a>
+  <button class="to-top" id="toTop" type="button" aria-label="Back to top">?</button>
+
+    <script>
+    const WHATSAPP_URL = 'https://wa.me/919895313206';
+
+    document.querySelectorAll('.wa-generic, [data-wa]').forEach(function(link){
+      link.href = WHATSAPP_URL;
+      link.target = '_blank';
+      link.rel = 'noopener';
+    });
+
+    const progress = document.getElementById('progress');
+    const toTop = document.getElementById('toTop');
+    window.addEventListener('scroll', function(){
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      progress.style.width = (max ? (window.scrollY / max) * 100 : 0) + '%';
+      toTop.classList.toggle('show', window.scrollY > 560);
+    }, { passive: true });
+    toTop.addEventListener('click', function(){ window.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+    const services = {
+      life: {
+        label: 'Axis Max Life Insurance',
+        title: 'Life cover that holds the plan together.',
+        copy: 'Protect income today. Build financial breathing room for tomorrow. The recommendation begins with your family, loans, earning years and goals.',
+        rows: [['Term protection', 'Term Insurance'], ['Savings & income', 'Guaranteed Savings / Income'], ['Wealth creation', 'ULIP / Wealth Plan'], ['Retirement', 'Retirement & Annuity']]
+      },
+      health: {
+        label: 'ManipalCigna Health Insurance',
+        title: 'Health cover that does not stop at admission.',
+        copy: 'The focus is not just a policy card. It is cover for large bills, parents, cashless access, top-ups and the conditions that matter at claim time.',
+        rows: [['Family health', 'Comprehensive Family Health Cover'], ['High medical bills', 'Super Top-up Cover'], ['Parents', 'Parents / Senior Care'], ['Critical events', 'Critical Illness Cover']]
+      },
+      general: {
+        label: 'Multi-insurer guidance',
+        title: 'General protection, selected for the actual risk.',
+        copy: 'This is where insurer fit matters most. Asset type, use, exclusions, claims support and price are compared before a recommendation.',
+        rows: [['Motor', 'Motor Insurance'], ['Travel', 'Travel Insurance'], ['Home & shop', 'Home / Shop Insurance'], ['Business risk', 'Fire, Marine & Liability']]
+      }
+    };
+
+    const serviceView = document.getElementById('serviceView');
+    function renderService(key){
+      const s = services[key];
+      var html = "<div><p class='eyebrow' style='color:#A8D5FF'>" + s.label + "</p><h3 class='display' id='explorerTitle'>" + s.title + "</h3><p>" + s.copy + "</p></div><div class='service-list'>";
+      html += s.rows.map(function(row){
+        return "<div class='service-line'><b>" + row[0] + "</b><a href='" + WHATSAPP_URL + "' target='_blank' rel='noopener'>Ask about it ?</a></div>";
+      }).join('');
+      html += '</div>';
+      serviceView.innerHTML = html;
+    }
+    renderService('life');
+    document.querySelectorAll('.service-tab').forEach(function(tab){
+      tab.addEventListener('click', function(){
+        var key = tab.dataset.service;
+        document.querySelectorAll('.service-tab').forEach(function(t){ t.setAttribute('aria-selected', String(t === tab)); });
+        renderService(key);
+      });
+    });
+    document.querySelectorAll('.open-service').forEach(function(button){
+      button.addEventListener('click', function(){
+        var key = button.dataset.target;
+        var tab = document.querySelector(".service-tab[data-service='" + key + "']");
+        if(tab) tab.click();
+        var explorer = document.querySelector('.service-explorer');
+        if(explorer) explorer.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+    });
+
+    const STAGES = {
+      professional: { label: 'Working professional', heading: 'Protect the income behind every plan.', copy: 'Start with income replacement, health cover adequacy, major goals, and liabilities that would not pause if your salary did.' },
+      nri: { label: 'NRI family', heading: 'Keep home and family protected from a distance.', copy: 'Start with dependants in Kerala, loans, health cover for parents, and the protection gaps created when the income earner lives abroad.' },
+      business: { label: 'Business owner', heading: 'Protect the business, the people and the continuity.', copy: 'Start with property, liability, employee risks, key-person exposure and the personal protection that a business owner often postpones.' },
+      parents: { label: 'Parents\' cover review', heading: 'Make parents\' health cover useful before it is urgent.', copy: 'Start with existing cover, age, medical history, limits, co-pay, waiting periods and whether a super top-up or review can strengthen the plan.' }
+    };
+    const snapshotCTA = document.getElementById('snapshotCTA');
+    function setSnapshot(key){
+      const stage = STAGES[key];
+      document.querySelectorAll('.snapshot-tab').forEach(function(tab){
+        var active = tab.dataset.stage === key;
+        tab.classList.toggle('active', active);
+        tab.setAttribute('aria-selected', String(active));
+      });
+      document.getElementById('snapshotLabel').textContent = stage.label;
+      document.getElementById('snapshotHeading').textContent = stage.heading;
+      document.getElementById('snapshotCopy').textContent = stage.copy;
+      snapshotCTA.href = WHATSAPP_URL;
+    }
+    document.querySelectorAll('.snapshot-tab').forEach(function(tab){
+      tab.addEventListener('click', function(){ setSnapshot(tab.dataset.stage); });
+    });
+    setSnapshot('professional');
+
+    document.querySelectorAll('.faq-item').forEach(function(item){
+      var trigger = item.querySelector('.faq-trigger');
+      var answer = item.querySelector('.faq-answer');
+      trigger.addEventListener('click', function(){
+        var open = !item.classList.contains('open');
+        document.querySelectorAll('.faq-item').forEach(function(other){
+          other.classList.remove('open');
+          other.querySelector('.faq-trigger').setAttribute('aria-expanded', 'false');
+          other.querySelector('.faq-answer').style.height = '0px';
+        });
+        if(open){
+          item.classList.add('open');
+          trigger.setAttribute('aria-expanded', 'true');
+          answer.style.height = answer.scrollHeight + 'px';
+        }
+      });
+    });
+
+    var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(!reducedMotion && 'IntersectionObserver' in window){
+      var observer = new IntersectionObserver(function(entries){
+        entries.forEach(function(entry){
+          if(entry.isIntersecting){
+            entry.target.classList.add('seen');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: .12 });
+      document.querySelectorAll('.reveal').forEach(function(el){ observer.observe(el); });
+    }else{
+      document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('seen'); });
+    }
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
+
+
+
+
+
+
